@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://cfd0cld1duls6"]
 
 [ext_resource type="Script" uid="uid://bceibtadgde1g" path="res://Main/main.gd" id="1_yh5la"]
+[ext_resource type="Script" uid="uid://nghwanxi11eg" path="res://Player/player.gd" id="2_2w1kt"]
 
 [sub_resource type="Environment" id="Environment_gkxgt"]
 background_mode = 3
@@ -28,3 +29,6 @@ offset_bottom = 292.0
 [node name="LEDContainer" type="HBoxContainer" parent="PanelContainer" unique_id=34467112]
 layout_mode = 2
 alignment = 1
+
+[node name="Player" type="Node" parent="." unique_id=256023857]
+script = ExtResource("2_2w1kt")
