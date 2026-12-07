@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://cfd0cld1duls6"]
+
+[ext_resource type="Script" uid="uid://bceibtadgde1g" path="res://Main/main.gd" id="1_yh5la"]
+
+[sub_resource type="Environment" id="Environment_gkxgt"]
+background_mode = 3
+glow_enabled = true
+glow_intensity = 0.8
+glow_bloom = 0.2
+
+[node name="Main" type="Node2D" unique_id=543558802]
+script = ExtResource("1_yh5la")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1673558059]
+environment = SubResource("Environment_gkxgt")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=618267134]
+offset_right = 1280.0
+offset_bottom = 719.0
+color = Color(0, 0, 0, 1)
+
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=1315561943]
+offset_left = 52.0
+offset_top = 220.0
+offset_right = 1228.0
+offset_bottom = 292.0
+
+[node name="LEDContainer" type="HBoxContainer" parent="PanelContainer" unique_id=34467112]
+layout_mode = 2
+alignment = 1
