@@ -34,9 +34,12 @@ func _physics_process(_delta: float) -> void:
 		leds[lasor.last_position].color = COLOR_LASER
 		leds[lasor.position].color = COLOR_LASER
 	var player_led: ColorRect = leds[player.position]
-	if player_led.color == COLOR_LASER:
-		kill_player()
-	player_led.color = COLOR_PLAYER
+	if player.hiding:
+		player_led.color = COLOR_PLAYER_HIDE
+	else:
+		if player_led.color == COLOR_LASER:
+			kill_player()
+		player_led.color = COLOR_PLAYER
 
 func kill_player():
 	pass

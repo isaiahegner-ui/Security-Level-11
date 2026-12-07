@@ -3,13 +3,20 @@ extends Node
 @onready var main: Node2D = $".."
 
 var position: int = 0
+var hiding: bool = false
+
 var time: float = 0.0
 
 func _process(delta: float) -> void:
+	if Input.is_action_pressed("Hide"):
+		hiding = true
+	else:
+		hiding = false
 	if time < main.PLAYER_MOVE:
 		time += delta
 		return
 	time = 0.0
+	if hiding: return
 	var input = sign(Input.get_axis("Left", "Right"))
 	position += input
-	position = clamp(position, 0, 64)
+	position = clamp(position, 0, 63)

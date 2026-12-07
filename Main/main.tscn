@@ -37,5 +37,5 @@ script = ExtResource("2_2w1kt")
 [node name="Lasors" type="Node" parent="." unique_id=376914422]
 
 [node name="MovingLasor" parent="Lasors" unique_id=1499706824 instance=ExtResource("3_qvhan")]
-start_position = 39.0
+start_position = 33.0
 move_range = 11.0

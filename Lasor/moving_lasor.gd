@@ -2,7 +2,7 @@ extends Node
 
 @onready var main: Node2D = $"../.."
 
-@export_range(0,64,1) var start_position
+@export_range(0,63,1) var start_position
 @export_range(0,32,1) var move_range
 
 @onready var position: int = start_position
@@ -10,6 +10,12 @@ extends Node
 
 var dir: int = -1
 var time: float = 0.0
+
+func _ready() -> void:
+	if start_position + move_range > 63:
+		move_range = 63 - start_position
+	elif start_position - move_range < 0:
+		move_range = start_position
 
 func _process(delta: float) -> void:
 	if time < main.LASOR_MOVE:
