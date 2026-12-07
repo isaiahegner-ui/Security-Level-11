@@ -8,7 +8,7 @@ extends Node
 @onready var position: int = start_position
 @onready var last_position: int = start_position
 
-var dir: int = -1
+@export var right: bool
 var time: float = 0.0
 
 func _ready() -> void:
@@ -23,13 +23,13 @@ func _process(delta: float) -> void:
 		return
 	time = 0.0
 	last_position = position
-	if dir == -1:
+	if !right:
 		if position <= start_position - move_range:
-			dir = 1
+			right = true
 		else:
 			position -= 1
 	else:
 		if position >= start_position + move_range:
-			dir = -1
+			right = false
 		else:
 			position += 1

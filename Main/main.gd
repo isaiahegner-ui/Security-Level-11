@@ -4,7 +4,7 @@ extends Node2D
 @onready var lasors: Node = $Lasors
 
 const NUM_LEDS = 64
-const LED_SIZE = Vector2(14, 48)
+const LED_SIZE = Vector2(14, 49)
 
 const COLOR_OFF = Color(0.12, 0.13, 0.18)
 const COLOR_PLAYER = Color(1.5, 1.5, 1.5)
