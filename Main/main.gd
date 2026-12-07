@@ -14,6 +14,7 @@ const COLOR_WARN = Color(0.6, 0.1, 0.2)
 
 const PLAYER_MOVE: float = 0.2
 const LASOR_MOVE: float = 0.1
+var dead: bool = false
 
 @onready var led_container: HBoxContainer = $PanelContainer/LEDContainer
 
@@ -28,6 +29,7 @@ func _ready() -> void:
 		leds.append(led)
 
 func _physics_process(_delta: float) -> void:
+	if dead: return
 	for led in leds:
 		led.color = COLOR_OFF
 	for lasor in lasors.get_children():
@@ -38,8 +40,23 @@ func _physics_process(_delta: float) -> void:
 		player_led.color = COLOR_PLAYER_HIDE
 	else:
 		if player_led.color == COLOR_LASER:
-			kill_player()
-		player_led.color = COLOR_PLAYER
+			kill_player(player_led)
+		else:
+			player_led.color = COLOR_PLAYER
 
-func kill_player():
-	pass
+func kill_player(player_led: ColorRect):
+	dead = true
+	player_led.color = COLOR_LASER
+	var explosion = CPUParticles2D.new()
+	explosion.emitting = true
+	explosion.one_shot = true
+	explosion.explosiveness = 1
+	explosion.position = player_led.global_position + LED_SIZE/2
+	explosion.emission_shape = CPUParticles2D.EMISSION_SHAPE_RECTANGLE
+	explosion.direction = Vector2(0,-1)
+	explosion.initial_velocity_min = 100
+	explosion.initial_velocity_max = 150
+	explosion.spread = 40
+	explosion.gravity.y = 300
+	explosion.scale_amount_min = 4
+	add_child(explosion)
