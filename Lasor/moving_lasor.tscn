@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://p6ydgg1j1tfp"]
+
+[ext_resource type="Script" uid="uid://dyb0n4ppo80w0" path="res://Lasor/moving_lasor.gd" id="1_jhl2x"]
+
+[node name="MovingLasor" type="Node" unique_id=1499706824]
+script = ExtResource("1_jhl2x")

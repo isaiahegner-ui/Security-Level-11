@@ -1,6 +1,7 @@
 extends Node2D
 
 @onready var player: Node = $Player
+@onready var lasors: Node = $Lasors
 
 const NUM_LEDS = 64
 const LED_SIZE = Vector2(14, 48)
@@ -11,7 +12,8 @@ const COLOR_PLAYER_HIDE = Color(0.35, 0.4, 0.5)
 const COLOR_LASER = Color(1.8, 0.15, 0.3)
 const COLOR_WARN = Color(0.6, 0.1, 0.2)
 
-const TIMER_AMOUNT: float = 0.2
+const PLAYER_MOVE: float = 0.2
+const LASOR_MOVE: float = 0.1
 
 @onready var led_container: HBoxContainer = $PanelContainer/LEDContainer
 
@@ -28,4 +30,13 @@ func _ready() -> void:
 func _physics_process(_delta: float) -> void:
 	for led in leds:
 		led.color = COLOR_OFF
-	leds[player.position].color = COLOR_PLAYER
+	for lasor in lasors.get_children():
+		leds[lasor.last_position].color = COLOR_LASER
+		leds[lasor.position].color = COLOR_LASER
+	var player_led: ColorRect = leds[player.position]
+	if player_led.color == COLOR_LASER:
+		kill_player()
+	player_led.color = COLOR_PLAYER
+
+func kill_player():
+	pass

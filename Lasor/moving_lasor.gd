@@ -1,0 +1,29 @@
+extends Node
+
+@onready var main: Node2D = $"../.."
+
+@export_range(0,64,1) var start_position
+@export_range(0,32,1) var move_range
+
+@onready var position: int = start_position
+@onready var last_position: int = start_position
+
+var dir: int = -1
+var time: float = 0.0
+
+func _process(delta: float) -> void:
+	if time < main.LASOR_MOVE:
+		time += delta
+		return
+	time = 0.0
+	last_position = position
+	if dir == -1:
+		if position <= start_position - move_range:
+			dir = 1
+		else:
+			position -= 1
+	else:
+		if position >= start_position + move_range:
+			dir = -1
+		else:
+			position += 1

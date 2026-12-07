@@ -6,7 +6,7 @@ var position: int = 0
 var time: float = 0.0
 
 func _process(delta: float) -> void:
-	if time < main.TIMER_AMOUNT:
+	if time < main.PLAYER_MOVE:
 		time += delta
 		return
 	time = 0.0
