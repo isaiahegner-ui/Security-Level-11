@@ -1,6 +1,7 @@
 extends Node
 
 @onready var main: Node2D = $".."
+@onready var controls: Control = $"../Controls"
 
 var position: int = 0
 var hiding: bool = false
@@ -17,6 +18,6 @@ func _process(delta: float) -> void:
 		return
 	time = 0.0
 	if hiding: return
-	var input = sign(Input.get_axis("Left", "Right"))
+	var input = sign(Input.get_axis("Left", "Right") + controls.axis)
 	position += input
 	position = clamp(position, 0, 63)
