@@ -15,6 +15,16 @@ glow_bloom = 0.2
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_liyct"]
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ib3t1"]
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+expand_margin_left = 1.0
+expand_margin_top = 1.0
+expand_margin_right = 1.0
+expand_margin_bottom = 1.0
+
 [node name="Main" type="Node2D" unique_id=543558802]
 script = ExtResource("1_yh5la")
 
@@ -60,12 +70,12 @@ grow_vertical = 2
 scale = Vector2(7, 7)
 theme_override_styles/normal = SubResource("StyleBoxFlat_liyct")
 theme_override_styles/normal_mirrored = SubResource("StyleBoxFlat_liyct")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_liyct")
-theme_override_styles/pressed_mirrored = SubResource("StyleBoxFlat_liyct")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_ib3t1")
+theme_override_styles/pressed_mirrored = SubResource("StyleBoxFlat_ib3t1")
 theme_override_styles/hover = SubResource("StyleBoxFlat_liyct")
 theme_override_styles/hover_mirrored = SubResource("StyleBoxFlat_liyct")
-theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_liyct")
-theme_override_styles/hover_pressed_mirrored = SubResource("StyleBoxFlat_liyct")
+theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_ib3t1")
+theme_override_styles/hover_pressed_mirrored = SubResource("StyleBoxFlat_ib3t1")
 theme_override_styles/disabled = SubResource("StyleBoxFlat_liyct")
 theme_override_styles/disabled_mirrored = SubResource("StyleBoxFlat_liyct")
 theme_override_styles/focus = SubResource("StyleBoxFlat_liyct")
@@ -87,12 +97,12 @@ grow_vertical = 2
 scale = Vector2(7, 7)
 theme_override_styles/normal = SubResource("StyleBoxFlat_liyct")
 theme_override_styles/normal_mirrored = SubResource("StyleBoxFlat_liyct")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_liyct")
-theme_override_styles/pressed_mirrored = SubResource("StyleBoxFlat_liyct")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_ib3t1")
+theme_override_styles/pressed_mirrored = SubResource("StyleBoxFlat_ib3t1")
 theme_override_styles/hover = SubResource("StyleBoxFlat_liyct")
 theme_override_styles/hover_mirrored = SubResource("StyleBoxFlat_liyct")
-theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_liyct")
-theme_override_styles/hover_pressed_mirrored = SubResource("StyleBoxFlat_liyct")
+theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_ib3t1")
+theme_override_styles/hover_pressed_mirrored = SubResource("StyleBoxFlat_ib3t1")
 theme_override_styles/disabled = SubResource("StyleBoxFlat_liyct")
 theme_override_styles/disabled_mirrored = SubResource("StyleBoxFlat_liyct")
 theme_override_styles/focus = SubResource("StyleBoxFlat_liyct")
@@ -114,12 +124,12 @@ grow_vertical = 2
 scale = Vector2(7, 7)
 theme_override_styles/normal = SubResource("StyleBoxFlat_liyct")
 theme_override_styles/normal_mirrored = SubResource("StyleBoxFlat_liyct")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_liyct")
-theme_override_styles/pressed_mirrored = SubResource("StyleBoxFlat_liyct")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_ib3t1")
+theme_override_styles/pressed_mirrored = SubResource("StyleBoxFlat_ib3t1")
 theme_override_styles/hover = SubResource("StyleBoxFlat_liyct")
 theme_override_styles/hover_mirrored = SubResource("StyleBoxFlat_liyct")
-theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_liyct")
-theme_override_styles/hover_pressed_mirrored = SubResource("StyleBoxFlat_liyct")
+theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_ib3t1")
+theme_override_styles/hover_pressed_mirrored = SubResource("StyleBoxFlat_ib3t1")
 theme_override_styles/disabled = SubResource("StyleBoxFlat_liyct")
 theme_override_styles/disabled_mirrored = SubResource("StyleBoxFlat_liyct")
 theme_override_styles/focus = SubResource("StyleBoxFlat_liyct")
@@ -129,5 +139,5 @@ icon = ExtResource("6_liyct")
 [connection signal="button_up" from="Controls/Left" to="Controls" method="left_up"]
 [connection signal="button_down" from="Controls/Right" to="Controls" method="right_down"]
 [connection signal="button_up" from="Controls/Right" to="Controls" method="right_up"]
-[connection signal="button_down" from="Controls/Button" to="Controls" method="left_down"]
-[connection signal="button_up" from="Controls/Button" to="Controls" method="left_up"]
+[connection signal="button_down" from="Controls/Button" to="Controls" method="button_down"]
+[connection signal="button_up" from="Controls/Button" to="Controls" method="button_up"]

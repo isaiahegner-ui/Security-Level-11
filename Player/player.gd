@@ -9,7 +9,7 @@ var hiding: bool = false
 var time: float = 0.0
 
 func _process(delta: float) -> void:
-	if Input.is_action_pressed("Hide"):
+	if Input.is_action_pressed("Hide") or controls.button_held:
 		hiding = true
 	else:
 		hiding = false
