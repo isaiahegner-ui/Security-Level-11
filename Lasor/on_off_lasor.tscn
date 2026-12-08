@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://itur28817xrg"]
+
+[ext_resource type="Script" uid="uid://dr4e2036b2a3m" path="res://Lasor/on_off_lasor.gd" id="1_8yhbn"]
+
+[node name="OnOffLasor" type="Node" unique_id=1525698179]
+script = ExtResource("1_8yhbn")

@@ -10,6 +10,7 @@ extends Node
 
 @export var right: bool
 var time: float = 0.0
+var on: bool = true
 
 func _ready() -> void:
 	if start_position + move_range > 63:
