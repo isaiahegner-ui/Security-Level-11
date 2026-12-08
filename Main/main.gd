@@ -16,7 +16,7 @@ const PLAYER_MOVE: float = 0.2
 const LASOR_MOVE: float = 0.1
 const LASOR_SWITCH: float = 0.8
 
-var level: int = 1
+var level: int = 5
 var dead: bool = false
 
 @onready var led_container: HBoxContainer = $PanelContainer/LEDContainer
@@ -33,9 +33,13 @@ func _ready() -> void:
 		leds.append(led)
 
 func spawn_level():
-	var first_level = load("res://Level/level_%d.tscn" % level).instantiate()
-	add_child(first_level)
-	level_node = first_level
+	var level_path: String = "res://Level/level_%d.tscn" % level
+	if ResourceLoader.exists(level_path):
+		var first_level = load(level_path).instantiate()
+		add_child(first_level)
+		level_node = first_level
+	else:
+		print("win")
 
 func _physics_process(_delta: float) -> void:
 	if dead: return
