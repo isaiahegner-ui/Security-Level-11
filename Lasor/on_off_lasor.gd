@@ -8,7 +8,7 @@ extends Node
 var last_position
 
 var time: float = 0.0
-var on: bool = false
+var stage: int = 2
 
 func _process(delta: float) -> void:
 	if time < main.LASOR_SWITCH:
@@ -16,4 +16,7 @@ func _process(delta: float) -> void:
 		return
 	time = 0.0
 	
-	on = !on
+	if stage == 2:
+		stage = 0
+	else:
+		stage += 1

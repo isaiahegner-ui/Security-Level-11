@@ -1,7 +1,7 @@
 extends Node2D
 
 @onready var player: Node = $Player
-@onready var lasors: Node = $Lasors
+var level_node: Node
 
 const NUM_LEDS = 64
 const LED_SIZE = Vector2(14, 49)
@@ -14,8 +14,9 @@ const COLOR_WARN = Color(0.6, 0.1, 0.2)
 
 const PLAYER_MOVE: float = 0.2
 const LASOR_MOVE: float = 0.1
-const LASOR_SWITCH: float = 1.5
+const LASOR_SWITCH: float = 0.8
 
+var level: int = 1
 var dead: bool = false
 
 @onready var led_container: HBoxContainer = $PanelContainer/LEDContainer
@@ -23,6 +24,7 @@ var dead: bool = false
 var leds: Array[ColorRect] = []
 
 func _ready() -> void:
+	spawn_level()
 	for i in range(NUM_LEDS):
 		var led = ColorRect.new()
 		led.custom_minimum_size = LED_SIZE
@@ -30,20 +32,32 @@ func _ready() -> void:
 		led_container.add_child(led)
 		leds.append(led)
 
+func spawn_level():
+	var first_level = load("res://Level/level_%d.tscn" % level).instantiate()
+	add_child(first_level)
+	level_node = first_level
+
 func _physics_process(_delta: float) -> void:
 	if dead: return
 	for led in leds:
 		led.color = COLOR_OFF
-	for lasor in lasors.get_children():
+	for lasor in level_node.get_children():
 		if lasor.last_position is int:
 			leds[lasor.last_position].color = COLOR_LASER
-		if lasor.on == true:
+		if lasor.stage == 2:
 			leds[lasor.position].color = COLOR_LASER
-		else:
+		elif lasor.stage == 1:
 			leds[lasor.position].color = COLOR_WARN
+	if player.position == 63:
+		player.position = 0
+		level += 1
+		spawn_level()
 	var player_led: ColorRect = leds[player.position]
 	if player.hiding:
-		player_led.color = COLOR_PLAYER_HIDE
+		if player_led.color != COLOR_OFF:
+			player_led.color = player_led.color.lerp(COLOR_PLAYER_HIDE, 0.75)
+		else:
+			player_led.color = COLOR_PLAYER_HIDE
 	else:
 		if player_led.color == COLOR_LASER:
 			kill_player(player_led)
@@ -66,3 +80,6 @@ func kill_player(player_led: ColorRect):
 	explosion.gravity.y = 350
 	explosion.scale_amount_min = 7
 	add_child(explosion)
+	await get_tree().create_timer(1).timeout
+	dead = false
+	player.position = 0

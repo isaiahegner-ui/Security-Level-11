@@ -2,8 +2,6 @@
 
 [ext_resource type="Script" uid="uid://bceibtadgde1g" path="res://Main/main.gd" id="1_yh5la"]
 [ext_resource type="Script" uid="uid://nghwanxi11eg" path="res://Player/player.gd" id="2_2w1kt"]
-[ext_resource type="PackedScene" uid="uid://p6ydgg1j1tfp" path="res://Lasor/moving_lasor.tscn" id="3_qvhan"]
-[ext_resource type="PackedScene" uid="uid://itur28817xrg" path="res://Lasor/on_off_lasor.tscn" id="4_eunhr"]
 
 [sub_resource type="Environment" id="Environment_gkxgt"]
 background_mode = 3
@@ -34,15 +32,6 @@ alignment = 1
 
 [node name="Player" type="Node" parent="." unique_id=256023857]
 script = ExtResource("2_2w1kt")
-
-[node name="Lasors" type="Node" parent="." unique_id=376914422]
-
-[node name="MovingLasor" parent="Lasors" unique_id=1499706824 instance=ExtResource("3_qvhan")]
-start_position = 33.0
-move_range = 11.0
-
-[node name="OnOffLasor" parent="Lasors" unique_id=1525698179 instance=ExtResource("4_eunhr")]
-start_position = 13.0
 
 [node name="Controls" type="Control" parent="." unique_id=318134375]
 layout_mode = 3

@@ -9,8 +9,10 @@ extends Node
 @onready var last_position: int = start_position
 
 @export var right: bool
+@export var speed: float = 1
+
 var time: float = 0.0
-var on: bool = true
+var stage: int = 2
 
 func _ready() -> void:
 	if start_position + move_range > 63:
@@ -19,7 +21,7 @@ func _ready() -> void:
 		move_range = start_position
 
 func _process(delta: float) -> void:
-	if time < main.LASOR_MOVE:
+	if time < main.LASOR_MOVE/speed:
 		time += delta
 		return
 	time = 0.0
