@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://dd3pbh3q0hcr5"]
+
+[ext_resource type="PackedScene" uid="uid://itur28817xrg" path="res://Lasor/on_off_lasor.tscn" id="1_0ra4b"]
+[ext_resource type="PackedScene" uid="uid://p6ydgg1j1tfp" path="res://Lasor/moving_lasor.tscn" id="2_77kxn"]
+
+[node name="Level1" type="Node" unique_id=1730399406]
+
+[node name="MovingLasor" parent="." unique_id=1499706824 instance=ExtResource("2_77kxn")]
+start_position = 15.0
+move_range = 7.0
+
+[node name="MovingLasor2" parent="." unique_id=1947268074 instance=ExtResource("2_77kxn")]
+start_position = 30.0
+move_range = 7.0
+right = true
+
+[node name="MovingLasor3" parent="." unique_id=1709681230 instance=ExtResource("2_77kxn")]
+start_position = 45.0
+move_range = 7.0
+
+[node name="OnOffLasor" parent="." unique_id=1525698179 instance=ExtResource("1_0ra4b")]
+start_position = 55.0
+
+[node name="OnOffLasor2" parent="." unique_id=615694165 instance=ExtResource("1_0ra4b")]
+start_position = 56.0
+
+[node name="OnOffLasor3" parent="." unique_id=612491211 instance=ExtResource("1_0ra4b")]
+start_position = 57.0
