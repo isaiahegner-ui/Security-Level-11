@@ -7,18 +7,23 @@
 
 [node name="OnOffLasor" parent="." unique_id=1525698179 instance=ExtResource("1_nq0mh")]
 start_position = 10.0
+speed = 0.75
 
 [node name="OnOffLasor2" parent="." unique_id=1758479547 instance=ExtResource("1_nq0mh")]
 start_position = 12.0
+speed = 0.75
 
 [node name="OnOffLasor3" parent="." unique_id=370525605 instance=ExtResource("1_nq0mh")]
 start_position = 14.0
+speed = 0.75
 
 [node name="OnOffLasor4" parent="." unique_id=1621837197 instance=ExtResource("1_nq0mh")]
 start_position = 16.0
+speed = 0.75
 
 [node name="OnOffLasor9" parent="." unique_id=1111800799 instance=ExtResource("1_nq0mh")]
 start_position = 18.0
+speed = 0.75
 
 [node name="MovingLasor" parent="." unique_id=1499706824 instance=ExtResource("2_iu4hj")]
 start_position = 15.0

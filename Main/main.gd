@@ -18,7 +18,7 @@ const PLAYER_MOVE: float = 0.2
 const LASOR_MOVE: float = 0.1
 const LASOR_SWITCH: float = 0.8
 
-var level: int = 1
+var level: int = 6
 var dead: bool = false
 
 @onready var led_container: HBoxContainer = $PanelContainer/LEDContainer
@@ -41,16 +41,16 @@ func spawn_level():
 		$Controls/Label.text = "Remember the Patterns"
 	elif level != 1:
 		$Controls/Label.text = "Security Level: %d" % level
-	if level_node: level_node.queue_free()
 	var level_path: String = "res://Level/level_%d.tscn" % level
 	if ResourceLoader.exists(level_path):
 		var first_level = load(level_path).instantiate()
 		add_child(first_level)
+		if level_node: level_node.queue_free()
 		level_node = first_level
 	else:
 		print("win")
 
-func _physics_process(_delta: float) -> void:
+func _process(_delta: float) -> void:
 	if dead: return
 	for led in leds:
 		led.color = COLOR_OFF

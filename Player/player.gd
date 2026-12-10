@@ -25,10 +25,9 @@ func _process(delta: float) -> void:
 		last_input = 1
 	elif Input.is_action_just_pressed("Left"):
 		last_input = -1
-	if time < main.PLAYER_MOVE/speed:
-		time += delta
-		return
-	time = 0.0
+	time += delta
+	if time < main.PLAYER_MOVE/speed: return
+	time -= main.PLAYER_MOVE/speed
 	var input = sign(Input.get_axis("Left", "Right") + controls.axis)
 	if input == 0: input = last_input
 	if hiding: return

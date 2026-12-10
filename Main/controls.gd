@@ -24,5 +24,5 @@ func button_down() -> void:
 func button_up() -> void:
 	button_held = false
 
-func _physics_process(_delta: float) -> void:
+func _process(_delta: float) -> void:
 	axis = int(right_held) - int(left_held)

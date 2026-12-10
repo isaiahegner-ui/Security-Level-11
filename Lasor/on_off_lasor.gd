@@ -15,10 +15,9 @@ var time: float = 0.0
 var stage: int = 2
 
 func _process(delta: float) -> void:
-	if time < main.LASOR_SWITCH/speed:
-		time += delta
-		return
-	time = 0.0
+	time += delta
+	if time < main.LASOR_SWITCH/speed: return
+	time -= main.LASOR_SWITCH/speed
 	
 	match stage:
 		2: stage = 0

@@ -159,15 +159,19 @@ vertical_alignment = 1
 
 [node name="Step" type="AudioStreamPlayer" parent="." unique_id=1836037664]
 stream = ExtResource("7_ib3t1")
+volume_db = -80.0
 
 [node name="Caught" type="AudioStreamPlayer" parent="." unique_id=1434091707]
 stream = ExtResource("8_f6fdm")
+volume_db = -80.0
 
 [node name="Hide" type="AudioStreamPlayer" parent="." unique_id=1970131164]
 stream = ExtResource("9_rj11h")
+volume_db = -80.0
 
 [node name="LevelUp" type="AudioStreamPlayer" parent="." unique_id=1941728296]
 stream = ExtResource("10_qac2q")
+volume_db = -80.0
 
 [node name="Warn" type="AudioStreamPlayer" parent="." unique_id=6995564]
 stream = ExtResource("11_f3gf5")

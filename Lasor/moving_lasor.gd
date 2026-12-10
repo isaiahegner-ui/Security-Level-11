@@ -21,10 +21,9 @@ func _ready() -> void:
 		move_range = start_position
 
 func _process(delta: float) -> void:
-	if time < main.LASOR_MOVE/speed:
-		time += delta
-		return
-	time = 0.0
+	time += delta
+	if time < main.LASOR_MOVE/speed: return
+	time -= main.LASOR_MOVE/speed
 	last_position = position
 	if !right:
 		if position <= start_position - move_range:
