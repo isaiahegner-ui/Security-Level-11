@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://cxwisrsv3xact"]
+
+[ext_resource type="PackedScene" uid="uid://p6ydgg1j1tfp" path="res://Lasor/moving_lasor.tscn" id="1_3xkyl"]
+
+[node name="Level1" type="Node" unique_id=1730399406]
+
+[node name="MovingLasor" parent="." unique_id=1499706824 instance=ExtResource("1_3xkyl")]
+start_position = 25.0
+move_range = 15.0
+speed = 3.0
+
+[node name="MovingLasor2" parent="." unique_id=902774469 instance=ExtResource("1_3xkyl")]
+start_position = 45.0
+move_range = 15.0
+speed = 3.0

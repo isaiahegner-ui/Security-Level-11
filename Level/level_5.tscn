@@ -5,17 +5,78 @@
 
 [node name="Level1" type="Node" unique_id=1730399406]
 
-[node name="MovingLasor" parent="." unique_id=1499706824 instance=ExtResource("2_4rraj")]
-start_position = 25.0
-move_range = 20.0
-speed = 1.5
-
-[node name="MovingLasor2" parent="." unique_id=1267552745 instance=ExtResource("2_4rraj")]
-start_position = 40.0
-move_range = 20.0
-right = true
-speed = 1.5
-
 [node name="OnOffLasor" parent="." unique_id=1525698179 instance=ExtResource("1_xdka6")]
+start_position = 5.0
+
+[node name="OnOffLasor2" parent="." unique_id=1648596841 instance=ExtResource("1_xdka6")]
+start_position = 7.0
+
+[node name="OnOffLasor3" parent="." unique_id=1900739657 instance=ExtResource("1_xdka6")]
+start_position = 9.0
+
+[node name="OnOffLasor4" parent="." unique_id=2045452557 instance=ExtResource("1_xdka6")]
+start_position = 11.0
+
+[node name="OnOffLasor5" parent="." unique_id=921038743 instance=ExtResource("1_xdka6")]
+start_position = 16.0
+
+[node name="OnOffLasor6" parent="." unique_id=1202403013 instance=ExtResource("1_xdka6")]
+start_position = 17.0
+
+[node name="OnOffLasor7" parent="." unique_id=1945091730 instance=ExtResource("1_xdka6")]
+start_position = 18.0
+
+[node name="OnOffLasor8" parent="." unique_id=1291906450 instance=ExtResource("1_xdka6")]
+start_position = 19.0
+
+[node name="OnOffLasor9" parent="." unique_id=1955209032 instance=ExtResource("1_xdka6")]
+start_position = 20.0
+
+[node name="OnOffLasor10" parent="." unique_id=1099947164 instance=ExtResource("1_xdka6")]
+start_position = 28.0
+
+[node name="OnOffLasor11" parent="." unique_id=1494947156 instance=ExtResource("1_xdka6")]
+start_position = 29.0
+
+[node name="OnOffLasor12" parent="." unique_id=1442791924 instance=ExtResource("1_xdka6")]
 start_position = 30.0
-speed = 2.0
+
+[node name="OnOffLasor13" parent="." unique_id=1807193419 instance=ExtResource("1_xdka6")]
+start_position = 31.0
+
+[node name="OnOffLasor14" parent="." unique_id=1015135803 instance=ExtResource("1_xdka6")]
+start_position = 33.0
+
+[node name="OnOffLasor15" parent="." unique_id=112998002 instance=ExtResource("1_xdka6")]
+start_position = 34.0
+
+[node name="OnOffLasor16" parent="." unique_id=1542956839 instance=ExtResource("1_xdka6")]
+start_position = 35.0
+
+[node name="OnOffLasor17" parent="." unique_id=1554049011 instance=ExtResource("1_xdka6")]
+start_position = 36.0
+
+[node name="OnOffLasor18" parent="." unique_id=1096563607 instance=ExtResource("1_xdka6")]
+start_position = 43.0
+
+[node name="OnOffLasor19" parent="." unique_id=1054375520 instance=ExtResource("1_xdka6")]
+start_position = 45.0
+
+[node name="OnOffLasor20" parent="." unique_id=1308465451 instance=ExtResource("1_xdka6")]
+start_position = 46.0
+
+[node name="OnOffLasor21" parent="." unique_id=142539248 instance=ExtResource("1_xdka6")]
+start_position = 48.0
+
+[node name="OnOffLasor22" parent="." unique_id=943929379 instance=ExtResource("1_xdka6")]
+start_position = 50.0
+
+[node name="OnOffLasor23" parent="." unique_id=1164716026 instance=ExtResource("1_xdka6")]
+start_position = 52.0
+
+[node name="OnOffLasor24" parent="." unique_id=1673850671 instance=ExtResource("1_xdka6")]
+start_position = 54.0
+
+[node name="MovingLasor" parent="." unique_id=1499706824 instance=ExtResource("2_4rraj")]
+start_position = 48.0
+move_range = 10.0
