@@ -16,7 +16,7 @@ const PLAYER_MOVE: float = 0.2
 const LASOR_MOVE: float = 0.1
 const LASOR_SWITCH: float = 0.8
 
-var level: int = 9
+var level: int = 10
 var dead: bool = false
 
 @onready var led_container: HBoxContainer = $PanelContainer/LEDContainer
@@ -33,7 +33,8 @@ func _ready() -> void:
 		leds.append(led)
 
 func spawn_level():
-	if level >= 7: player.speed = 1.5
+	if level >= 10: player.speed = 2.0
+	elif level >= 7: player.speed = 1.5
 	var level_path: String = "res://Level/level_%d.tscn" % level
 	if ResourceLoader.exists(level_path):
 		var first_level = load(level_path).instantiate()
