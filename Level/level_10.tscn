@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://v6flprrex3ck"]
 
 [ext_resource type="PackedScene" uid="uid://p6ydgg1j1tfp" path="res://Lasor/moving_lasor.tscn" id="1_3yern"]
+[ext_resource type="PackedScene" uid="uid://itur28817xrg" path="res://Lasor/on_off_lasor.tscn" id="2_3yern"]
 
 [node name="Level1" type="Node" unique_id=1730399406]
 
@@ -19,3 +20,11 @@ speed = 3.0
 start_position = 32.0
 move_range = 15.0
 speed = 3.0
+
+[node name="OnOffLasor" parent="." unique_id=1525698179 instance=ExtResource("2_3yern")]
+start_position = 5.0
+speed = 2.0
+
+[node name="OnOffLasor2" parent="." unique_id=85136534 instance=ExtResource("2_3yern")]
+start_position = 60.0
+speed = 2.0

@@ -6,6 +6,13 @@
 [ext_resource type="Script" uid="uid://bqq46ve2d8wb5" path="res://Main/controls.gd" id="3_k3v36"]
 [ext_resource type="Texture2D" uid="uid://vfpgr1pshi7r" path="res://Assets/right.png" id="4_k3v36"]
 [ext_resource type="Texture2D" uid="uid://gg0d7lmvhgo3" path="res://Assets/hide.png" id="6_liyct"]
+[ext_resource type="AudioStream" uid="uid://bfvwnchawr2fi" path="res://Sounds/step.wav" id="7_ib3t1"]
+[ext_resource type="FontFile" uid="uid://3placq1yjs7h" path="res://Assets/AKDPixel.ttf" id="7_rix8b"]
+[ext_resource type="AudioStream" uid="uid://cxhy1wnkvabwp" path="res://Sounds/caught.wav" id="8_f6fdm"]
+[ext_resource type="AudioStream" uid="uid://byo1x2lbsi10m" path="res://Sounds/hide.wav" id="9_rj11h"]
+[ext_resource type="AudioStream" uid="uid://c02dvqxokw7w2" path="res://Sounds/level_up.wav" id="10_qac2q"]
+[ext_resource type="AudioStream" uid="uid://cdjq01lkfyom0" path="res://Sounds/warn.wav" id="11_f3gf5"]
+[ext_resource type="AudioStream" uid="uid://dipde65dtl01j" path="res://Sounds/lasor.wav" id="12_rix8b"]
 
 [sub_resource type="Environment" id="Environment_gkxgt"]
 background_mode = 3
@@ -134,6 +141,41 @@ theme_override_styles/disabled = SubResource("StyleBoxFlat_liyct")
 theme_override_styles/disabled_mirrored = SubResource("StyleBoxFlat_liyct")
 theme_override_styles/focus = SubResource("StyleBoxFlat_liyct")
 icon = ExtResource("6_liyct")
+
+[node name="Label" type="Label" parent="Controls" unique_id=747348057]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = -292.0
+offset_bottom = -85.0
+grow_horizontal = 2
+size_flags_horizontal = 3
+theme_override_fonts/font = ExtResource("7_rix8b")
+theme_override_font_sizes/font_size = 112
+text = "Arrow Keys: Left/Right
+Space: Hide"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Step" type="AudioStreamPlayer" parent="." unique_id=1836037664]
+stream = ExtResource("7_ib3t1")
+
+[node name="Caught" type="AudioStreamPlayer" parent="." unique_id=1434091707]
+stream = ExtResource("8_f6fdm")
+
+[node name="Hide" type="AudioStreamPlayer" parent="." unique_id=1970131164]
+stream = ExtResource("9_rj11h")
+
+[node name="LevelUp" type="AudioStreamPlayer" parent="." unique_id=1941728296]
+stream = ExtResource("10_qac2q")
+
+[node name="Warn" type="AudioStreamPlayer" parent="." unique_id=6995564]
+stream = ExtResource("11_f3gf5")
+volume_db = -10.0
+
+[node name="Lasor" type="AudioStreamPlayer" parent="." unique_id=1074365547]
+stream = ExtResource("12_rix8b")
+volume_db = -10.0
 
 [connection signal="button_down" from="Controls/Left" to="Controls" method="left_down"]
 [connection signal="button_up" from="Controls/Left" to="Controls" method="left_up"]

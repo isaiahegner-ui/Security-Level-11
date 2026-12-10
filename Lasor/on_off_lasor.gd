@@ -2,6 +2,9 @@ extends Node
 
 @onready var main: Node2D = $"../.."
 
+@onready var warn: AudioStreamPlayer = $"../../Warn"
+@onready var lasor: AudioStreamPlayer = $"../../Lasor"
+
 @export_range(0,63,1) var start_position
 @export var speed: float = 1
 
@@ -17,7 +20,13 @@ func _process(delta: float) -> void:
 		return
 	time = 0.0
 	
-	if stage == 2:
-		stage = 0
-	else:
-		stage += 1
+	match stage:
+		2: stage = 0
+		0:
+			stage += 1
+			if !warn.playing:
+				warn.play()
+		1:
+			stage += 1
+			if !lasor.playing:
+				lasor.play()

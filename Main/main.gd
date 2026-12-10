@@ -1,6 +1,8 @@
 extends Node2D
 
 @onready var player: Node = $Player
+@onready var caught: AudioStreamPlayer = $Caught
+@onready var level_up: AudioStreamPlayer = $LevelUp
 var level_node: Node
 
 const NUM_LEDS = 64
@@ -16,7 +18,7 @@ const PLAYER_MOVE: float = 0.2
 const LASOR_MOVE: float = 0.1
 const LASOR_SWITCH: float = 0.8
 
-var level: int = 10
+var level: int = 1
 var dead: bool = false
 
 @onready var led_container: HBoxContainer = $PanelContainer/LEDContainer
@@ -33,8 +35,13 @@ func _ready() -> void:
 		leds.append(led)
 
 func spawn_level():
-	if level >= 10: player.speed = 2.0
+	if level >= 11: player.speed = 1.0
 	elif level >= 7: player.speed = 1.5
+	if level == 2:
+		$Controls/Label.text = "Remember the Patterns"
+	elif level != 1:
+		$Controls/Label.text = "Security Level: %d" % level
+	if level_node: level_node.queue_free()
 	var level_path: String = "res://Level/level_%d.tscn" % level
 	if ResourceLoader.exists(level_path):
 		var first_level = load(level_path).instantiate()
@@ -55,6 +62,7 @@ func _physics_process(_delta: float) -> void:
 		elif lasor.stage == 1 and leds[lasor.position].color != COLOR_LASER:
 			leds[lasor.position].color = COLOR_WARN
 	if player.position == 63:
+		level_up.play()
 		player.position = 0
 		level += 1
 		spawn_level()
@@ -71,6 +79,7 @@ func _physics_process(_delta: float) -> void:
 			player_led.color = COLOR_PLAYER
 
 func kill_player(player_led: ColorRect):
+	caught.play()
 	dead = true
 	player_led.color = COLOR_LASER
 	var explosion = CPUParticles2D.new()
