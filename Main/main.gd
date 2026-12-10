@@ -18,7 +18,7 @@ const PLAYER_MOVE: float = 0.2
 const LASOR_MOVE: float = 0.1
 const LASOR_SWITCH: float = 0.8
 
-var level: int = 6
+var level: int = 11
 var dead: bool = false
 
 @onready var led_container: HBoxContainer = $PanelContainer/LEDContainer
@@ -35,8 +35,12 @@ func _ready() -> void:
 		leds.append(led)
 
 func spawn_level():
-	if level >= 11: player.speed = 1.0
-	elif level >= 7: player.speed = 1.5
+	if level == 11 or level < 7:
+		player.speed = 1.0
+		if level == 11:
+			$Siren.play()
+	else:
+		player.speed = 1.5
 	if level == 2:
 		$Controls/Label.text = "Remember the Patterns"
 	elif level != 1:

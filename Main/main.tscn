@@ -13,6 +13,7 @@
 [ext_resource type="AudioStream" uid="uid://c02dvqxokw7w2" path="res://Sounds/level_up.wav" id="10_qac2q"]
 [ext_resource type="AudioStream" uid="uid://cdjq01lkfyom0" path="res://Sounds/warn.wav" id="11_f3gf5"]
 [ext_resource type="AudioStream" uid="uid://dipde65dtl01j" path="res://Sounds/lasor.wav" id="12_rix8b"]
+[ext_resource type="AudioStream" uid="uid://b7fqpv2khxub1" path="res://Sounds/siren.wav" id="14_0jx5h"]
 
 [sub_resource type="Environment" id="Environment_gkxgt"]
 background_mode = 3
@@ -179,6 +180,10 @@ volume_db = -10.0
 
 [node name="Lasor" type="AudioStreamPlayer" parent="." unique_id=1074365547]
 stream = ExtResource("12_rix8b")
+volume_db = -10.0
+
+[node name="Siren" type="AudioStreamPlayer" parent="." unique_id=879285444]
+stream = ExtResource("14_0jx5h")
 volume_db = -10.0
 
 [connection signal="button_down" from="Controls/Left" to="Controls" method="left_down"]
