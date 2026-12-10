@@ -1,0 +1,85 @@
+[gd_scene format=3 uid="uid://b078lhy5vjs8y"]
+
+[ext_resource type="PackedScene" uid="uid://p6ydgg1j1tfp" path="res://Lasor/moving_lasor.tscn" id="1_8tj7n"]
+[ext_resource type="PackedScene" uid="uid://itur28817xrg" path="res://Lasor/on_off_lasor.tscn" id="2_c657b"]
+
+[node name="Level1" type="Node" unique_id=1730399406]
+
+[node name="MovingLasor" parent="." unique_id=1160949768 instance=ExtResource("1_8tj7n")]
+start_position = 25.0
+move_range = 15.0
+speed = 2.0
+
+[node name="MovingLasor2" parent="." unique_id=622905456 instance=ExtResource("1_8tj7n")]
+start_position = 45.0
+move_range = 15.0
+speed = 2.0
+
+[node name="OnOffLasor" parent="." unique_id=1525698179 instance=ExtResource("2_c657b")]
+start_position = 8.0
+speed = 2.0
+
+[node name="OnOffLasor2" parent="." unique_id=646742379 instance=ExtResource("2_c657b")]
+start_position = 9.0
+speed = 2.0
+
+[node name="OnOffLasor3" parent="." unique_id=1548837326 instance=ExtResource("2_c657b")]
+start_position = 10.0
+speed = 2.0
+
+[node name="OnOffLasor4" parent="." unique_id=1068742151 instance=ExtResource("2_c657b")]
+start_position = 18.0
+speed = 2.0
+
+[node name="OnOffLasor5" parent="." unique_id=1401039931 instance=ExtResource("2_c657b")]
+start_position = 19.0
+speed = 2.0
+
+[node name="OnOffLasor6" parent="." unique_id=330622022 instance=ExtResource("2_c657b")]
+start_position = 20.0
+speed = 2.0
+
+[node name="OnOffLasor7" parent="." unique_id=2027811939 instance=ExtResource("2_c657b")]
+start_position = 30.0
+
+[node name="OnOffLasor8" parent="." unique_id=603668756 instance=ExtResource("2_c657b")]
+start_position = 31.0
+
+[node name="OnOffLasor9" parent="." unique_id=690630393 instance=ExtResource("2_c657b")]
+start_position = 32.0
+
+[node name="OnOffLasor10" parent="." unique_id=1122896620 instance=ExtResource("2_c657b")]
+start_position = 33.0
+
+[node name="OnOffLasor11" parent="." unique_id=153805498 instance=ExtResource("2_c657b")]
+start_position = 34.0
+
+[node name="OnOffLasor12" parent="." unique_id=161054567 instance=ExtResource("2_c657b")]
+start_position = 40.0
+
+[node name="OnOffLasor13" parent="." unique_id=1491223040 instance=ExtResource("2_c657b")]
+start_position = 41.0
+
+[node name="OnOffLasor14" parent="." unique_id=766901032 instance=ExtResource("2_c657b")]
+start_position = 42.0
+
+[node name="OnOffLasor15" parent="." unique_id=1886293698 instance=ExtResource("2_c657b")]
+start_position = 44.0
+
+[node name="OnOffLasor16" parent="." unique_id=192527341 instance=ExtResource("2_c657b")]
+start_position = 45.0
+
+[node name="OnOffLasor17" parent="." unique_id=1270951451 instance=ExtResource("2_c657b")]
+start_position = 46.0
+
+[node name="OnOffLasor18" parent="." unique_id=717766833 instance=ExtResource("2_c657b")]
+start_position = 54.0
+speed = 2.0
+
+[node name="OnOffLasor19" parent="." unique_id=330297768 instance=ExtResource("2_c657b")]
+start_position = 55.0
+speed = 2.0
+
+[node name="OnOffLasor20" parent="." unique_id=662684460 instance=ExtResource("2_c657b")]
+start_position = 56.0
+speed = 2.0

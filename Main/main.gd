@@ -16,7 +16,7 @@ const PLAYER_MOVE: float = 0.2
 const LASOR_MOVE: float = 0.1
 const LASOR_SWITCH: float = 0.8
 
-var level: int = 8
+var level: int = 9
 var dead: bool = false
 
 @onready var led_container: HBoxContainer = $PanelContainer/LEDContainer
@@ -51,7 +51,7 @@ func _physics_process(_delta: float) -> void:
 			leds[lasor.last_position].color = COLOR_LASER
 		if lasor.stage == 2:
 			leds[lasor.position].color = COLOR_LASER
-		elif lasor.stage == 1:
+		elif lasor.stage == 1 and leds[lasor.position].color != COLOR_LASER:
 			leds[lasor.position].color = COLOR_WARN
 	if player.position == 63:
 		player.position = 0
