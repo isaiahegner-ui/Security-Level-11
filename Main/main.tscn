@@ -29,6 +29,9 @@ expand_margin_bottom = 1.0
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_0jx5h"]
 shader = ExtResource("14_0jx5h")
+shader_parameter/threshold = 0.4
+shader_parameter/intensity = 1.0
+shader_parameter/spread = 6.0
 
 [node name="Main" type="Node2D" unique_id=543558802]
 script = ExtResource("1_yh5la")
@@ -175,7 +178,6 @@ volume_db = -10.0
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1779101513]
 
 [node name="ColorRect" type="ColorRect" parent="CanvasLayer" unique_id=1474431491]
-visible = false
 material = SubResource("ShaderMaterial_0jx5h")
 anchors_preset = 15
 anchor_right = 1.0
