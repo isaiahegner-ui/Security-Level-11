@@ -37,8 +37,6 @@ func _ready() -> void:
 func spawn_level():
 	if level == 11 or level < 7:
 		player.speed = 1.0
-		if level == 11:
-			$Siren.play()
 	else:
 		player.speed = 1.5
 	if level == 2:
@@ -52,7 +50,7 @@ func spawn_level():
 		if level_node: level_node.queue_free()
 		level_node = first_level
 	else:
-		print("win")
+		get_tree().change_scene_to_file("res://Level/finish.tscn")
 
 func _process(_delta: float) -> void:
 	if dead: return

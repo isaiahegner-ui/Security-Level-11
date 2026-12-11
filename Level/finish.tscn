@@ -1,0 +1,49 @@
+[gd_scene format=3 uid="uid://din0yahxe8yj1"]
+
+[ext_resource type="FontFile" uid="uid://3placq1yjs7h" path="res://Assets/AKDPixel.ttf" id="1_jmu17"]
+[ext_resource type="Shader" uid="uid://07a3e5bign2" path="res://Main/main.gdshader" id="2_b6k15"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_vlcjq"]
+shader = ExtResource("2_b6k15")
+
+[node name="Finish" type="Control" unique_id=214141442]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=994782046]
+layout_mode = 0
+offset_right = 1280.0
+offset_bottom = 719.0
+color = Color(0, 0, 0, 1)
+
+[node name="Label" type="Label" parent="." unique_id=413557189]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+theme_override_fonts/font = ExtResource("1_jmu17")
+theme_override_font_sizes/font_size = 112
+text = "Congradulations!
+You have beaten 11
+"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1379027288]
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer" unique_id=766789960]
+visible = false
+material = SubResource("ShaderMaterial_vlcjq")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2

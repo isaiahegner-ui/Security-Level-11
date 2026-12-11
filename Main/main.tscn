@@ -13,13 +13,7 @@
 [ext_resource type="AudioStream" uid="uid://c02dvqxokw7w2" path="res://Sounds/level_up.wav" id="10_qac2q"]
 [ext_resource type="AudioStream" uid="uid://cdjq01lkfyom0" path="res://Sounds/warn.wav" id="11_f3gf5"]
 [ext_resource type="AudioStream" uid="uid://dipde65dtl01j" path="res://Sounds/lasor.wav" id="12_rix8b"]
-[ext_resource type="AudioStream" uid="uid://b7fqpv2khxub1" path="res://Sounds/siren.wav" id="14_0jx5h"]
-
-[sub_resource type="Environment" id="Environment_gkxgt"]
-background_mode = 3
-glow_enabled = true
-glow_intensity = 0.8
-glow_bloom = 0.2
+[ext_resource type="Shader" uid="uid://07a3e5bign2" path="res://Main/main.gdshader" id="14_0jx5h"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_liyct"]
 
@@ -33,11 +27,11 @@ expand_margin_top = 1.0
 expand_margin_right = 1.0
 expand_margin_bottom = 1.0
 
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_0jx5h"]
+shader = ExtResource("14_0jx5h")
+
 [node name="Main" type="Node2D" unique_id=543558802]
 script = ExtResource("1_yh5la")
-
-[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1673558059]
-environment = SubResource("Environment_gkxgt")
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=618267134]
 offset_right = 1280.0
@@ -160,19 +154,15 @@ vertical_alignment = 1
 
 [node name="Step" type="AudioStreamPlayer" parent="." unique_id=1836037664]
 stream = ExtResource("7_ib3t1")
-volume_db = -80.0
 
 [node name="Caught" type="AudioStreamPlayer" parent="." unique_id=1434091707]
 stream = ExtResource("8_f6fdm")
-volume_db = -80.0
 
 [node name="Hide" type="AudioStreamPlayer" parent="." unique_id=1970131164]
 stream = ExtResource("9_rj11h")
-volume_db = -80.0
 
 [node name="LevelUp" type="AudioStreamPlayer" parent="." unique_id=1941728296]
 stream = ExtResource("10_qac2q")
-volume_db = -80.0
 
 [node name="Warn" type="AudioStreamPlayer" parent="." unique_id=6995564]
 stream = ExtResource("11_f3gf5")
@@ -182,9 +172,17 @@ volume_db = -10.0
 stream = ExtResource("12_rix8b")
 volume_db = -10.0
 
-[node name="Siren" type="AudioStreamPlayer" parent="." unique_id=879285444]
-stream = ExtResource("14_0jx5h")
-volume_db = -10.0
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1779101513]
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer" unique_id=1474431491]
+visible = false
+material = SubResource("ShaderMaterial_0jx5h")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
 
 [connection signal="button_down" from="Controls/Left" to="Controls" method="left_down"]
 [connection signal="button_up" from="Controls/Left" to="Controls" method="left_up"]
